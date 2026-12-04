@@ -3,29 +3,16 @@
   "services": {
     "backend": {
       "root": "Wastewise-main/backend",
-      "framework": "fastapi"
+      "framework": "fastapi",
+      "entrypoint": "index:app"
     },
     "frontend": {
       "root": "Wastewise-main/frontend",
       "framework": "nextjs"
-    },
-    "ml": {
-      "root": "Wastewise-main/ml",
-      "runtime": "python"
     }
   },
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "backend"
-      }
-    },
-    {
-      "source": "/(.*)",
-      "destination": {
-        "service": "frontend"
-      }
-    }
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
   ]
 }
