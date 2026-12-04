@@ -1,0 +1,17 @@
+{
+  "services": {
+    "frontend": { "root": "frontend/", "framework": "nextjs" },
+    "backend": {
+      "root": "backend/",
+      "entrypoint": "main:app",
+      "bindings": [
+        { "type": "service", "service": "ml", "format": "url", "env": "ML_URL" }
+      ]
+    },
+    "ml": { "root": "ml/", "entrypoint": "main:app" }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
