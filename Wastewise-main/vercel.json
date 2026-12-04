@@ -1,17 +1,31 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "frontend": { "root": "frontend/", "framework": "nextjs" },
     "backend": {
-      "root": "backend/",
-      "entrypoint": "main:app",
-      "bindings": [
-        { "type": "service", "service": "ml", "format": "url", "env": "ML_URL" }
-      ]
+      "root": "Wastewise-main/backend",
+      "framework": "fastapi"
     },
-    "ml": { "root": "ml/", "entrypoint": "main:app" }
+    "frontend": {
+      "root": "Wastewise-main/frontend",
+      "framework": "nextjs"
+    },
+    "ml": {
+      "root": "Wastewise-main/ml",
+      "runtime": "python"
+    }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": { "service": "backend" } },
-    { "source": "/(.*)", "destination": { "service": "frontend" } }
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
   ]
 }
